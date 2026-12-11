@@ -1,0 +1,124 @@
+{
+  "name": "Qwen4-35b-a3b-omni",
+  "architecture": "Qwen4OmniForConditionalGeneration",
+  "base_backbone": "mlx-community/Qwen4-35B-A3B-oQ8e-mtp",
+  "audio_encoder": "Qwen/Qwen3-Omni-30B-A3B-Instruct (AuT 647.93M BF16, 32L, 12.5 Hz)",
+  "audio_projector": "SwiGLU (2048 -> 3072 -> 2048, 18.88M BF16, Stage 1A + Stage 1B)",
+  "input_modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+  ],
+  "output_modalities": [
+    "text",
+    "structured_tags",
+    "tool_calls"
+  ],
+  "context_length": 1048576,
+  "quantization": {
+    "backbone": "oQ8e (8-bit affine + 20.5B PLE + Lightning MTP)",
+    "audio_tower": "bfloat16",
+    "audio_projector": "bfloat16"
+  },
+  "features": {
+    "vision": true,
+    "video": true,
+    "audio_understanding": true,
+    "audio_output_tts": false,
+    "tool_calling": true,
+    "thinking_reasoning": true,
+    "reasoning_efforts": [
+      "off",
+      "low",
+      "high",
+      "xhigh"
+    ],
+    "mtp_speculative_decoding": true,
+    "prefix_kv_caching": true
+  },
+  "audio_capabilities": {
+    "sampling_rate_hz": 16000,
+    "mel_bins": 128,
+    "frame_rate_hz": 12.5,
+    "max_recommended_clip_seconds": 30.0,
+    "tasks": [
+      "asr_clean_and_noisy",
+      "telephony_narrowband_asr",
+      "conversational_disfluency_asr",
+      "speech_emotion_recognition",
+      "speaking_pace_estimation",
+      "emotion_aware_voice_agent",
+      "call_center_turn_taking",
+      "answering_machine_detection",
+      "telephony_progress_tones",
+      "dtmf_tone_detection",
+      "broken_line_unintelligible_recovery",
+      "nonverbal_vocalization_detection",
+      "general_audio_captioning",
+      "music_understanding",
+      "audio_question_answering"
+    ],
+    "supported_emotions": [
+      "neutral",
+      "happy",
+      "sad",
+      "angry",
+      "fearful",
+      "disgust",
+      "surprised",
+      "calm",
+      "confused"
+    ],
+    "supported_delivery_styles": [
+      "default",
+      "normal",
+      "strong",
+      "laughing",
+      "whisper",
+      "enunciated",
+      "happy",
+      "sad",
+      "confused"
+    ],
+    "supported_nonverbals": [
+      "laughter",
+      "sigh",
+      "cough",
+      "throat clearing",
+      "sneeze",
+      "sniff"
+    ],
+    "supported_structured_tags": {
+      "user_state": "<user_state emotion=\"...\" tone=\"...\" pace=\"slow|normal|fast\" urgency=\"low|medium|high\" lang=\"en\" />",
+      "turn_taking": "<turn_status status=\"complete|incomplete\" /> / <wait />",
+      "amd": "<call_endpoint type=\"human|voicemail|ivr|answering_machine\" />",
+      "telephony_tone": "<telephony_tone type=\"dial_tone|ringback|busy_signal|voicemail_beep|dtmf\" region=\"US|UK|EU\" /> / <hangup reason=\"busy\" />",
+      "audio_quality": "<audio_quality status=\"unintelligible\" reason=\"packet_drop_static\" />",
+      "audio_event": "<audio_event type=\"cough|sigh|laughter|sneeze|sniff|throat clearing\" />"
+    },
+    "dtmf_note": "Detects DTMF presence at 100% accuracy; for exact multi-digit keypad strings, pair with SIP RFC 2833/4733 or a Goertzel DSP filter."
+  },
+  "recommended_sampling": {
+    "temperature": 0.4,
+    "top_p": 0.9,
+    "repetition_penalty": 1.08,
+    "voice_agent_reasoning_effort": "off"
+  },
+  "stage1b_benchmarks": {
+    "smart_turn_acc": 0.95,
+    "telephony_tone_type_acc": 1.0,
+    "broken_line_recovery_acc": 1.0,
+    "telephony_amd_4class_acc": 0.85,
+    "vocalsound_nonverbal_acc": 0.85,
+    "voice_agent_emotion_acc": 0.85,
+    "expresso_emotion_acc": 0.95,
+    "ravdess_unseen_8class_acc": 0.7,
+    "crema_d_unseen_6class_acc": 0.65,
+    "vystadial_telephony_wer": 0.0571,
+    "disfluency_speech_wer": 0.1489,
+    "librispeech_other_wer": 0.1103,
+    "librispeech_clean_wer": 0.1175,
+    "clotho_aqa_f1": 0.85
+  }
+}

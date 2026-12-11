@@ -1,0 +1,31 @@
+# Large data, caches, checkpoints, and binary model artifacts (never commit)
+data/
+checkpoints/
+exports/
+.hf_cache*/
+.venv*/
+venv/
+
+# Audio, parquet, and model weight binaries
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.flac
+*.wav
+*.mp3
+*.ogg
+*.m4a
+*.parquet
+*.arrow
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,44 @@
+{
+  "model": "Qwen4-35b-a3b-omni",
+  "checkpoint": "stage1b_omni/projector_best.safetensors",
+  "eval_clips_total": 380,
+  "wer_edits_and_words": {
+    "ami_sdm": [97, 178],
+    "crema_d": [2, 103],
+    "disfluency_speech": [63, 423],
+    "expresso": [24, 161],
+    "librispeech_clean": [61, 519],
+    "librispeech_other": [30, 272],
+    "noisy_scene_speech": [264, 534],
+    "ravdess": [0, 120],
+    "vystadial_telephony": [6, 105]
+  },
+  "wer_rates": {
+    "ami_sdm": 0.5449,
+    "crema_d": 0.0194,
+    "disfluency_speech": 0.1489,
+    "expresso": 0.1491,
+    "librispeech_clean": 0.1175,
+    "librispeech_other": 0.1103,
+    "noisy_scene_speech": 0.4944,
+    "ravdess": 0.0,
+    "vystadial_telephony": 0.0571
+  },
+  "emotion_correct_of_total": {
+    "crema_d": [13, 20],
+    "distill_eval": [17, 20],
+    "expresso": [19, 20],
+    "ravdess": [14, 20]
+  },
+  "smart_turn": [19, 20],
+  "telephony_amd": [17, 20],
+  "telephony_tones": [40, 40],
+  "dtmf_exact": [1, 15],
+  "broken_line": [20, 20],
+  "vocalsound": [17, 20],
+  "caption_f1": {
+    "audiocaps": 0.2825,
+    "clotho_aqa": 0.85,
+    "musiccaps": 0.2552
+  }
+}

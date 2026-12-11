@@ -1,0 +1,16 @@
+# Data preparation environment (.venv-prep, Python 3.11/3.12)
+huggingface_hub>=0.28.0
+hf_xet>=1.0.0
+numpy>=1.26.0
+pyarrow>=18.0.0
+scipy>=1.14.0
+soundfile>=0.12.1
+tqdm>=4.67.0
+
+# Training, evaluation, and oMLX packaging use Apple Silicon MLX:
+#   mlx>=0.32.0
+#   mlx-lm>=0.32.0
+#   mlx-vlm>=0.8.0
+#   mlx-audio
+#   transformers>=4.51.0
+#   safetensors>=0.4.5

@@ -1,0 +1,87 @@
+# MLX Stage 1A + Stage 1B Training Configuration (Qwen4-35B-A3B-Omni)
+# Designed for Apple Silicon unified memory (96 GB M3 Ultra)
+
+backbone:
+  model_id: "mlx-community/Qwen4-35B-A3B-oQ8e-mtp"
+  upstream_id: "Qwen/Qwen4-35B-A3B"
+  hidden_size: 2048
+  num_hidden_layers: 40
+  eos_ple_id: 248044
+  audio_tokens:
+    start: "<|audio_start|>"   # 248070
+    end: "<|audio_end|>"       # 248071
+    pad: "<|audio_pad|>"       # 248076
+  freeze: true
+  mask_ple_on_audio_tokens: true
+  activation_checkpointing: true
+  mlx_cache_limit_gb: 1
+
+audio_encoder:
+  source_repo: "Qwen/Qwen3-Omni-30B-A3B-Instruct"
+  weight_prefix: "thinker.audio_tower."
+  local_dir: "checkpoints/aut_encoder"
+  dtype: "bfloat16"
+  sample_rate: 16000
+  num_mel_bins: 128
+  frame_rate_hz: 12.5
+  output_dim: 2048
+  freeze: true
+
+audio_projector:
+  type: "swiglu"
+  in_dim: 2048
+  hidden_dim: 3072
+  out_dim: 2048
+  trainable_params: 18878464
+  train_dtype: "float32"
+  export_dtype: "bfloat16"
+
+stage1a:
+  description: "English ASR + Speech Emotion Recognition Alignment"
+  train_clips: 47750
+  eval_clips: 660
+  epochs: 1
+  micro_batch: 4
+  grad_accum: 4
+  effective_batch: 16
+  optimizer: "adamw"
+  lr: 4.0e-4
+  min_lr: 2.0e-5
+  warmup_ratio: 0.04
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  eval_every: 150
+  save_latest_every: 25
+  save_every: 300
+
+stage1b:
+  description: "Omni Audio, Call-Center, Telephony Tones & Emotion-Aware Voice Agent"
+  init_from: "checkpoints/stage1a_en/best/projector.safetensors"
+  train_clips: 51367
+  eval_clips: 400
+  mix_ratios:
+    distilled_voice_agent: 0.350
+    call_center_and_tones: 0.271
+    stage1a_replay: 0.195
+    general_audio_and_music: 0.184
+  epochs: 1
+  micro_batch: 4
+  grad_accum: 4
+  effective_batch: 16
+  optimizer: "adamw"
+  lr: 1.5e-4
+  min_lr: 1.0e-5
+  warmup_ratio: 0.04
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  eval_every: 150
+  eval_samples: 160
+  save_latest_every: 25
+  save_every: 300
+
+serving:
+  model_name: "Qwen4-35b-a3b-omni"
+  temperature: 0.4
+  top_p: 0.9
+  repetition_penalty: 1.08
+  voice_agent_reasoning_effort: "off"
